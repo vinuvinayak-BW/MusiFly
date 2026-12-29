@@ -1,4 +1,6 @@
 package com.example.musifly
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.MusicNote
@@ -423,6 +426,71 @@ fun ProfileAccountSheet(
                     }
                     Text("›", color = CoolSlate, fontSize = 20.sp, fontWeight = FontWeight.Medium)
                 }
+            }
+            // Frosted-silver feedback row: opens GitHub Issues in the browser.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                Color(0xFF232A34),
+                                Color(0xFF141920),
+                                Color(0xFF1E242D)
+                            )
+                        )
+                    )
+                    .border(1.dp, ChromeSilver.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+                    .clickable {
+                        runCatching {
+                            context.startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://github.com/vinuvinayak-BW/MusiFly/issues/new/choose")
+                                )
+                            )
+                        }.onFailure { error ->
+                            AppExceptionMonitor.record(error, "profile.openIssueTracker")
+                            message = "Could not open the issue tracker in your browser."
+                            messageIsError = true
+                        }
+                    }
+                    .padding(horizontal = 12.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(ChromeSilver.copy(alpha = 0.16f))
+                        .border(1.dp, ChromeSilver.copy(alpha = 0.42f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.BugReport,
+                        contentDescription = null,
+                        tint = ChromeSilver,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "Report a Bug / Request Feature",
+                        color = PolishedPlatinum,
+                        fontFamily = OrbitronFamily,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 0.4.sp
+                    )
+                    Text(
+                        "Opens GitHub Issues in your browser",
+                        color = MetallicGray,
+                        fontSize = 10.sp
+                    )
+                }
+                Text("›", color = ChromeSilver, fontSize = 20.sp, fontWeight = FontWeight.Medium)
             }
             AchievementsSection(achievements = achievements)
             RecapsSection(

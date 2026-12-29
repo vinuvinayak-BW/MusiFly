@@ -61,6 +61,13 @@ Musifly is built with **Kotlin**, **Jetpack Compose**, and **Android Media3**.
 
 ---
 
+## Feedback & Bug Reports
+
+- **Found a bug or have an idea?** Open a [Bug Report](https://github.com/vinuvinayak-BW/MusiFly/issues/new?template=bug_report.md) or browse the [issue templates](https://github.com/vinuvinayak-BW/MusiFly/issues/new/choose). You can also jump there from the app: tap your profile avatar on Home and choose **Report a Bug / Request Feature**.
+- **Found a security vulnerability?** Please do **not** open a public issue. Follow the private disclosure steps in [SECURITY.md](SECURITY.md).
+
+---
+
 ## License
 
 Musifly is open-source software released under the [MIT License](LICENSE).
