@@ -1,0 +1,33 @@
+# --- Signing keys & secrets (never commit) ---
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.p12
+*.pem
+*.key
+
+# --- Gradle & build output ---
+.gradle/
+build/
+app/build/
+app/release/
+wear/build/
+/captures
+.externalNativeBuild/
+.cxx/
+
+# --- Android Studio / IntelliJ IDEA ---
+*.iml
+.idea/
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+
+# --- OS & misc ---
+.DS_Store
+Thumbs.db
+*.log

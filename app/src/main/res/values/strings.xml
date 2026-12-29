@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Musifly</string>
+    <!-- Default Google Cast media receiver. Replace with a custom receiver app id for production. -->
+    <string name="cast_receiver_application_id" translatable="false">CC1AD845</string>
+</resources>

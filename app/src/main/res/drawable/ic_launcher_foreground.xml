@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher foreground: the square, aspect-fitted Musifly mark inset so the full
+  wordmark stays inside the adaptive icon safe zone (circular mask included).
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_launcher_foreground_art"
+    android:inset="22%" />

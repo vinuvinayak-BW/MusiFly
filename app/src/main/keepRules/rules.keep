@@ -1,0 +1,53 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# If your project uses WebView with JS, uncomment the following
+# and specify the fully qualified class name to the JavaScript interface
+# class:
+#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
+#   public *;
+#}
+# NewPipeExtractor uses Rhino JavaScript parsing via reflection.
+-keep class org.mozilla.javascript.** { *; }
+-keep class org.mozilla.classfile.ClassFileWriter { *; }
+-dontwarn org.mozilla.javascript.tools.**
+
+# Kotlin Serialization & Coroutines
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class com.example.carstream.**$$serializer { *; }
+-keepclassmembers class com.example.carstream.** { *** Companion; }
+
+# Media3 / ExoPlayer & Hardware Audio
+-keep class androidx.media3.** { *; }
+-keep class android.media.audiofx.** { *; }
+
+# Stream Extractors & Networking (NewPipe / OkHttp / Jsoup)
+-keep class com.example.musifly.streaming.** { *; }
+-keep class org.schabi.newpipe.** { *; }
+-dontwarn org.schabi.newpipe.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+
+# Jsoup parses untrusted playlist HTML at runtime in the importers.
+-keep class org.jsoup.** { *; }
+-dontwarn org.jsoup.**
+
+# Spotify / Amazon / Apple importer JSON payloads are read by key at runtime.
+-keep class com.example.musifly.importing.** { *; }
+-keep class org.json.** { *; }
+
+# Playlist editing, listening history, achievements, recaps & adaptive profile palette.
+-keep class com.example.musifly.achievements.** { *; }
+-keep class com.example.musifly.profile.ProfilePalette* { *; }
+-keep class com.example.musifly.data.ListeningHistoryEntity { *; }
+-keep class com.example.musifly.data.ListeningHistoryDao { *; }
+-keep class com.example.musifly.data.ImportedPlaylistMetaEntity { *; }
+-keep class com.example.musifly.data.PlaylistEditDao { *; }
+-keep class androidx.palette.** { *; }
+-dontwarn androidx.palette.**
